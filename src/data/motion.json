@@ -1,0 +1,1644 @@
+{
+  "version": "1.0.0",
+  "coordinate_system": {
+    "reference_character_width_px": 300,
+    "translation_unit": "px",
+    "rotation_unit": "deg",
+    "scale_unit": "multiplier",
+    "offset_range": [
+      0,
+      1
+    ],
+    "positive_x": "right",
+    "positive_y": "down",
+    "character_transform_origin": "50% 92%",
+    "horizontal_mirror_by_character": {
+      "bublik": 1,
+      "ugolyok": -1
+    },
+    "resize_rule": "Умножать translateX/translateY на фактическую ширину персонажа / 300; rotate и scale оставлять без изменения. Для направленных к партнёру движений и входа умножать X и rotate на mirror знака персонажа. Для объектов cookie/tag использовать координаты соответствующего контейнера.",
+    "time_rule": "duration_ms — длительность отдельного клипа после события реплики. Не использовать фиксированные глобальные секунды: scene_cues срабатывают по фактическим line_start/line_end из аудио/cue manifest."
+  },
+  "clips": [
+    {
+      "id": "idle_breath",
+      "target": "character",
+      "duration_ms": 3400,
+      "loop": true,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.48,
+          "translateX": 0,
+          "translateY": -1.7,
+          "rotate": 0,
+          "scaleX": 1.004,
+          "scaleY": 1.012
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "minimal_transform",
+        "duration_ms": 4200,
+        "notes": "Допустимо едва заметное движение на 0.3 px; масштаб и поворот фиксированы."
+      }
+    },
+    {
+      "id": "blink",
+      "target": "character",
+      "duration_ms": 170,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "sprite_only",
+        "duration_ms": 170,
+        "notes": "Оставить короткое естественное моргание, без движения тела."
+      },
+      "sprite_cycle": {
+        "mode": "step",
+        "assets": {
+          "idle": "assets/images/{target}-idle.png",
+          "blink": "assets/images/{target}-blink.png"
+        },
+        "frames": [
+          {
+            "offset": 0,
+            "state": "idle"
+          },
+          {
+            "offset": 0.18,
+            "state": "blink"
+          },
+          {
+            "offset": 0.8,
+            "state": "blink"
+          },
+          {
+            "offset": 1,
+            "state": "idle"
+          }
+        ],
+        "schedule": "После входа персонажа повторять с нерегулярным интервалом 3.5–6.5 s. Не моргать обоим строго одновременно; отложить моргание во время важной комической реакции."
+      }
+    },
+    {
+      "id": "talk",
+      "target": "speaker",
+      "duration_ms": 360,
+      "loop": true,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.32,
+          "translateX": 0,
+          "translateY": -1.0,
+          "rotate": 0.3,
+          "scaleX": 1.002,
+          "scaleY": 1.006
+        },
+        {
+          "offset": 0.65,
+          "translateX": 0,
+          "translateY": 0.2,
+          "rotate": -0.15,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "sprite_only",
+        "duration_ms": 360,
+        "notes": "Оставить спокойную смену idle/talk без покачивания."
+      },
+      "sprite_cycle": {
+        "mode": "step",
+        "assets": {
+          "idle": "assets/images/{target}-idle.png",
+          "talk": "assets/images/{target}-talk.png"
+        },
+        "frames": [
+          {
+            "offset": 0,
+            "state": "idle"
+          },
+          {
+            "offset": 0.12,
+            "state": "talk"
+          },
+          {
+            "offset": 0.46,
+            "state": "idle"
+          },
+          {
+            "offset": 0.62,
+            "state": "talk"
+          },
+          {
+            "offset": 0.84,
+            "state": "idle"
+          },
+          {
+            "offset": 1,
+            "state": "idle"
+          }
+        ],
+        "schedule": "Активировать только на фактической звучащей реплике этого speaker. При наличии амплитудной огибающей открывать рот только на речевых участках; иначе нерегулярная смена двух кадров 3–6 раз/сек. На line_end вернуть idle. Это стилизованное говорение, не синхронизация фонем."
+      }
+    },
+    {
+      "id": "listener_reaction",
+      "target": "listener",
+      "duration_ms": 780,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.32,
+          "translateX": 0,
+          "translateY": 1.5,
+          "rotate": -2.4,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.66,
+          "translateX": 0,
+          "translateY": -0.5,
+          "rotate": 1.0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "static",
+        "duration_ms": 0,
+        "notes": "Сохранить спокойную позу слушателя; не двигать его рот."
+      }
+    },
+    {
+      "id": "look_to_partner",
+      "target": "character",
+      "duration_ms": 1000,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.25,
+          "translateX": 7,
+          "translateY": 0,
+          "rotate": 4,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.75,
+          "translateX": 7,
+          "translateY": 0,
+          "rotate": 4,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "static",
+        "duration_ms": 0,
+        "notes": "Оставить персонажа в исходной позе. Взгляд можно обозначить спокойным расположением в композиции."
+      }
+    },
+    {
+      "id": "soft_bounce",
+      "target": "character",
+      "duration_ms": 680,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.18,
+          "translateX": 0,
+          "translateY": 3,
+          "rotate": 0,
+          "scaleX": 1.035,
+          "scaleY": 0.965
+        },
+        {
+          "offset": 0.45,
+          "translateX": 0,
+          "translateY": -16,
+          "rotate": 0,
+          "scaleX": 0.985,
+          "scaleY": 1.02
+        },
+        {
+          "offset": 0.69,
+          "translateX": 0,
+          "translateY": 2,
+          "rotate": 0,
+          "scaleX": 1.025,
+          "scaleY": 0.975
+        },
+        {
+          "offset": 0.88,
+          "translateX": 0,
+          "translateY": -2,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "minimal_transform",
+        "duration_ms": 250,
+        "notes": "Только едва заметное вертикальное движение до 1 px, без прыжка и squash."
+      }
+    },
+    {
+      "id": "waddle_entrance",
+      "target": "character",
+      "duration_ms": 1150,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": -235,
+          "translateY": 2,
+          "rotate": -3,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.2,
+          "translateX": -173,
+          "translateY": -4,
+          "rotate": 4,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.4,
+          "translateX": -105,
+          "translateY": 2,
+          "rotate": -4,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.6,
+          "translateX": -45,
+          "translateY": -3,
+          "rotate": 3,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.8,
+          "translateX": -8,
+          "translateY": 1,
+          "rotate": -1.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "opacity_only",
+        "duration_ms": 220,
+        "notes": "Персонаж мягко проявляется на своей конечной позиции."
+      }
+    },
+    {
+      "id": "huff_shake",
+      "target": "ugolyok",
+      "duration_ms": 520,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.18,
+          "translateX": -3,
+          "translateY": 0,
+          "rotate": -2,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.38,
+          "translateX": 3,
+          "translateY": 0,
+          "rotate": 2,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.57,
+          "translateX": -2,
+          "translateY": 0,
+          "rotate": -1.2,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.76,
+          "translateX": 1,
+          "translateY": 0,
+          "rotate": 0.6,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "static",
+        "duration_ms": 0,
+        "notes": "Передать фырканье только голосом и субтитром."
+      }
+    },
+    {
+      "id": "comedic_freeze",
+      "target": "character",
+      "duration_ms": 700,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "static",
+        "duration_ms": 0,
+        "notes": "Небольшая неподвижная реакция сохраняется. Длина паузы определяется озвучкой."
+      }
+    },
+    {
+      "id": "screen_nuzzle",
+      "target": "character",
+      "duration_ms": 1300,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.32,
+          "translateX": 0,
+          "translateY": 12,
+          "rotate": 0,
+          "scaleX": 1.08,
+          "scaleY": 1.08
+        },
+        {
+          "offset": 0.5,
+          "translateX": 0,
+          "translateY": 15,
+          "rotate": 0,
+          "scaleX": 1.1,
+          "scaleY": 1.045
+        },
+        {
+          "offset": 0.72,
+          "translateX": 0,
+          "translateY": 12,
+          "rotate": 0,
+          "scaleX": 1.08,
+          "scaleY": 1.08
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "opacity_only",
+        "duration_ms": 350,
+        "notes": "Без приближения: мягкий световой круг у передней лапы."
+      }
+    },
+    {
+      "id": "cookie_toss",
+      "target": "cookie_vector",
+      "duration_ms": 1050,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": -68,
+          "translateY": -4,
+          "rotate": -15,
+          "scaleX": 0.8,
+          "scaleY": 0.8
+        },
+        {
+          "offset": 0.3,
+          "translateX": -20,
+          "translateY": -72,
+          "rotate": 35,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.57,
+          "translateX": 30,
+          "translateY": -56,
+          "rotate": 80,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.8,
+          "translateX": 60,
+          "translateY": -5,
+          "rotate": 125,
+          "scaleX": 0.94,
+          "scaleY": 1.03
+        },
+        {
+          "offset": 0.9,
+          "translateX": 60,
+          "translateY": -11,
+          "rotate": 125,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 60,
+          "translateY": -4,
+          "rotate": 125,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "opacity_only",
+        "duration_ms": 200,
+        "notes": "Печенье просто появляется на тарелке; без полёта."
+      }
+    },
+    {
+      "id": "petname_float",
+      "target": "petname_tag_vector",
+      "duration_ms": 1800,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 12,
+          "rotate": -3,
+          "scaleX": 0.95,
+          "scaleY": 0.95
+        },
+        {
+          "offset": 0.35,
+          "translateX": 0,
+          "translateY": -2,
+          "rotate": 1,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.7,
+          "translateX": 0,
+          "translateY": -5,
+          "rotate": -0.5,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": -3,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "opacity_only",
+        "duration_ms": 220,
+        "notes": "Ярлычки спокойно проявляются в финальных позициях."
+      }
+    },
+    {
+      "id": "hug_merge",
+      "target": "hug_layer",
+      "duration_ms": 1500,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 3,
+          "rotate": 0,
+          "scaleX": 0.94,
+          "scaleY": 0.94
+        },
+        {
+          "offset": 0.38,
+          "translateX": 0,
+          "translateY": -3,
+          "rotate": 0,
+          "scaleX": 1.025,
+          "scaleY": 1.025
+        },
+        {
+          "offset": 0.67,
+          "translateX": 0,
+          "translateY": 1,
+          "rotate": 0,
+          "scaleX": 0.995,
+          "scaleY": 0.995
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "opacity_only",
+        "duration_ms": 450,
+        "notes": "Плавно показать общий финальный PNG с объятием, без масштабирования."
+      },
+      "sprite_cycle": {
+        "mode": "crossfade",
+        "assets": {
+          "hug": "assets/images/pugs-hug.png"
+        },
+        "frames": [
+          {
+            "offset": 0,
+            "state": "hug"
+          },
+          {
+            "offset": 1,
+            "state": "hug"
+          }
+        ],
+        "schedule": "Сначала сблизить существующие wrapper обоих мопсов, затем перекрыть их общим PNG pugs-hug.png кроссфейдом 350–500 ms. Речь в этом кадре звучит за кадром: отдельной разговорной позы у общего PNG нет."
+      }
+    },
+    {
+      "id": "cozy_loop",
+      "target": "hug_layer_or_both",
+      "duration_ms": 6500,
+      "loop": true,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.5,
+          "translateX": 0,
+          "translateY": -0.8,
+          "rotate": 0.18,
+          "scaleX": 1.002,
+          "scaleY": 1.004
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "static",
+        "duration_ms": 0,
+        "notes": "Спокойный статичный кадр. Можно оставить очень медленное изменение света, без движения персонажей."
+      }
+    },
+    {
+      "id": "tiny_nod",
+      "target": "character",
+      "duration_ms": 620,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.32,
+          "translateX": 0,
+          "translateY": 2.5,
+          "rotate": 1,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.67,
+          "translateX": 0,
+          "translateY": -0.5,
+          "rotate": -0.4,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "minimal_transform",
+        "duration_ms": 300,
+        "notes": "Едва заметный сдвиг до 0.5 px, без поворота."
+      }
+    },
+    {
+      "id": "settle_sigh",
+      "target": "character",
+      "duration_ms": 1400,
+      "loop": false,
+      "keyframes": [
+        {
+          "offset": 0,
+          "translateX": 0,
+          "translateY": 0,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        },
+        {
+          "offset": 0.25,
+          "translateX": 0,
+          "translateY": -2,
+          "rotate": 0,
+          "scaleX": 1.005,
+          "scaleY": 1.012
+        },
+        {
+          "offset": 0.65,
+          "translateX": 0,
+          "translateY": 3,
+          "rotate": 0,
+          "scaleX": 1.012,
+          "scaleY": 0.985
+        },
+        {
+          "offset": 1,
+          "translateX": 0,
+          "translateY": 1,
+          "rotate": 0,
+          "scaleX": 1,
+          "scaleY": 1
+        }
+      ],
+      "reduced_motion": {
+        "mode": "static",
+        "duration_ms": 0,
+        "notes": "Оставить только мягкий выдох в звуковой дорожке."
+      }
+    }
+  ],
+  "scene_cues": [
+    {
+      "line_id": "s01_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s01_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s01_l03",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s01_l04",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s01_l04a",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s01_l04b",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s01_l05",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s01_l06",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s02_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s02_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s02_l03",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s02_l04",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s02_l05",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s02_l05a",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s02_l05b",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s02_l06",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s03_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s03_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s03_l03",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s03_l04",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s03_l05",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s03_l06",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s03_l07",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s03_l08",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_l03",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_l04",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_quiet_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_quiet_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_silly_l01",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_silly_l02",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s04_silly_l03",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l01",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l02",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l03",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l04",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l05",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l06",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l07",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l08",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s05_l09",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s06_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s06_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s06_l02a",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s06_l02b",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s06_l03",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s06_done_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s06_done_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s07_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s07_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s07_l02a",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s07_l03",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s07_l04",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s08_l01",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s08_l02",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s08_l03",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s08_l03a",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s08_l04",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s08_l05",
+      "clip_id": "talk",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s08_l06",
+      "clip_id": "talk",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Запустить с фактическим началом звука этой реплики, остановить на её line_end. В длинных внутренних паузах рот закрыт. В общем кадре pugs-hug.png голос за кадром: talk временно пропустить."
+    },
+    {
+      "line_id": "s01_l01",
+      "clip_id": "waddle_entrance",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Бублик слева. Вход начинается вместе с первой репликой; не задерживать и не обрезать её звук. Начальную композицию можно подготовить до старта речи на стартовой карточке."
+    },
+    {
+      "line_id": "s01_l01",
+      "clip_id": "waddle_entrance",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Уголёк справа; зеркально применить translateX и rotate. Начало на 120 ms позже Бублика, без глобального таймкода."
+    },
+    {
+      "line_id": "s01_l01",
+      "clip_id": "idle_breath",
+      "target": "both",
+      "at": "line_start",
+      "notes": "Работает на отдельном inner wrapper. Продолжается в ожидании выбора, при общей паузе фильма останавливается."
+    },
+    {
+      "line_id": "s01_l01",
+      "clip_id": "blink",
+      "target": "both",
+      "at": "line_start",
+      "notes": "Запустить независимые нерегулярные планировщики моргания для каждого. Не переключать сразу обоих в blink."
+    },
+    {
+      "line_id": "s01_l02",
+      "clip_id": "look_to_partner",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s01_l04",
+      "clip_id": "huff_shake",
+      "target": "ugolyok",
+      "at": "line_end",
+      "notes": "Короткое фырканье, затем заметная реакция Бублика. Не добавлять случайный громкий SFX."
+    },
+    {
+      "line_id": "s01_l04a",
+      "clip_id": "soft_bounce",
+      "target": "bublik",
+      "at": "line_end",
+      "notes": "Небольшое округление силуэта и пружинящее движение поддерживают шутку про булочку."
+    },
+    {
+      "line_id": "s01_l04b",
+      "clip_id": "listener_reaction",
+      "target": "bublik",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s01_l05",
+      "clip_id": "comedic_freeze",
+      "target": "ugolyok",
+      "at": "line_end",
+      "notes": "Замереть после «Юля далеко», переключить смысл сцены с шутки на внимание. Голос следующей реплики не задерживать сверх авторской паузы."
+    },
+    {
+      "line_id": "s01_l06",
+      "clip_id": "settle_sigh",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s02_l02",
+      "clip_id": "cookie_toss",
+      "target": "cookie_vector",
+      "at": "line_start",
+      "notes": "Один векторный кружок-печенье перемещается над тарелкой. Стартовая/конечная точка задаётся сценой; не нужна дополнительная растровая иллюстрация."
+    },
+    {
+      "line_id": "s02_l04",
+      "clip_id": "look_to_partner",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s02_l05",
+      "clip_id": "tiny_nod",
+      "target": "bublik",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s02_l05a",
+      "clip_id": "listener_reaction",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s02_l05b",
+      "clip_id": "comedic_freeze",
+      "target": "ugolyok",
+      "at": "line_start",
+      "notes": "Короткая неподвижная реакция перед словом «Последнее?». Не воспроизводить talk во время фактической паузы."
+    },
+    {
+      "line_id": "s02_l06",
+      "clip_id": "tiny_nod",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s03_l01",
+      "clip_id": "petname_float",
+      "target": "petname_tag_vector",
+      "at": "line_start",
+      "notes": "Ярлычок «солнышко» и мягкий круг света. Исчезновение по концу сцены, не по произвольному таймеру."
+    },
+    {
+      "line_id": "s03_l02",
+      "clip_id": "look_to_partner",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s03_l03",
+      "clip_id": "petname_float",
+      "target": "petname_tag_vector",
+      "at": "line_start",
+      "notes": "Три маленьких ярлычка: «зая», «пуська», «писька». Показать спокойно в пределах текущей реплики; подчёркивание конкретного слова только при наличии реальной alignment-разметки."
+    },
+    {
+      "line_id": "s03_l04",
+      "clip_id": "huff_shake",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s03_l05",
+      "clip_id": "petname_float",
+      "target": "petname_tag_vector",
+      "at": "line_start",
+      "notes": "Ярлычок «вредная жопа» сопровождается тёплым «моя любимая», без агрессивной графики."
+    },
+    {
+      "line_id": "s03_l06",
+      "clip_id": "listener_reaction",
+      "target": "bublik",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s03_l07",
+      "clip_id": "tiny_nod",
+      "target": "bublik",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s03_l08",
+      "clip_id": "settle_sigh",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s04_l01",
+      "clip_id": "look_to_partner",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Небольшой наклон к камере без нового PNG: использовать безопасный whole-body transform."
+    },
+    {
+      "line_id": "s04_l04",
+      "clip_id": "cozy_loop",
+      "target": "both",
+      "at": "line_end",
+      "notes": "Ожидание выбора. Никакой петли говорения, только дыхание и редкое моргание."
+    },
+    {
+      "line_id": "s04_quiet_l01",
+      "clip_id": "settle_sigh",
+      "target": "bublik",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s04_quiet_l02",
+      "clip_id": "tiny_nod",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s04_silly_l01",
+      "clip_id": "huff_shake",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s04_silly_l02",
+      "clip_id": "look_to_partner",
+      "target": "bublik",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s04_silly_l03",
+      "clip_id": "comedic_freeze",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s05_l01",
+      "clip_id": "screen_nuzzle",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s05_l02",
+      "clip_id": "listener_reaction",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s05_l03",
+      "clip_id": "huff_shake",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s05_l04",
+      "clip_id": "screen_nuzzle",
+      "target": "bublik",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s05_l05",
+      "clip_id": "comedic_freeze",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s05_l07",
+      "clip_id": "tiny_nod",
+      "target": "bublik",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s05_l08",
+      "clip_id": "look_to_partner",
+      "target": "ugolyok",
+      "at": "line_start"
+    },
+    {
+      "line_id": "s05_l09",
+      "clip_id": "tiny_nod",
+      "target": "bublik",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s06_l01",
+      "clip_id": "screen_nuzzle",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "Подвести персонажа к зоне пальца, не перекрывая саму touch target."
+    },
+    {
+      "line_id": "s06_l02",
+      "clip_id": "tiny_nod",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s06_l02b",
+      "clip_id": "settle_sigh",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s06_l03",
+      "clip_id": "cozy_loop",
+      "target": "both",
+      "at": "line_end",
+      "notes": "Ожидать hold или кнопку. Прогресс объятия управляется жестом, а не голосовым таймером."
+    },
+    {
+      "line_id": "s06_done_l01",
+      "clip_id": "hug_merge",
+      "target": "hug_layer",
+      "at": "line_start",
+      "notes": "Только после успешного hold/обычной кнопки. Сначала световая дуга и сближение, затем общий PNG. Не имитировать движение отдельных лап внутри плоской картинки."
+    },
+    {
+      "line_id": "s06_done_l02",
+      "clip_id": "cozy_loop",
+      "target": "hug_layer",
+      "at": "line_end",
+      "notes": "Сохранить объятие на авторскую паузу. Оба голоса здесь могут звучать за кадром."
+    },
+    {
+      "line_id": "s07_l01",
+      "clip_id": "look_to_partner",
+      "target": "bublik",
+      "at": "line_start",
+      "notes": "При входе в сцену вернуть два отдельных idle PNG, мягко убрав общий кадр объятия."
+    },
+    {
+      "line_id": "s07_l02",
+      "clip_id": "settle_sigh",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s07_l02a",
+      "clip_id": "look_to_partner",
+      "target": "ugolyok",
+      "at": "line_end",
+      "notes": "Повернуться к свободному месту на пледе через наклон корпуса; не обещать независимый поворот головы без маски/слоёв."
+    },
+    {
+      "line_id": "s07_l03",
+      "clip_id": "tiny_nod",
+      "target": "bublik",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s07_l04",
+      "clip_id": "comedic_freeze",
+      "target": "both",
+      "at": "line_end",
+      "notes": "Здесь это тихая смысловая пауза без комедийного эффекта. Отключить huff и подпрыгивания до конца фильма."
+    },
+    {
+      "line_id": "s08_l01",
+      "clip_id": "cozy_loop",
+      "target": "both",
+      "at": "line_start",
+      "notes": "Спокойная финальная композиция. Talk сохраняется только у говорящего, амплитуда тела снижена вдвое."
+    },
+    {
+      "line_id": "s08_l02",
+      "clip_id": "tiny_nod",
+      "target": "ugolyok",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s08_l03a",
+      "clip_id": "settle_sigh",
+      "target": "bublik",
+      "at": "line_end"
+    },
+    {
+      "line_id": "s08_l04",
+      "clip_id": "comedic_freeze",
+      "target": "both",
+      "at": "line_end",
+      "notes": "После «Ты ему очень дорога» оставь только спокойный взгляд. Пауза берётся из готовой сцены."
+    },
+    {
+      "line_id": "s08_l06",
+      "clip_id": "cozy_loop",
+      "target": "both",
+      "at": "line_end",
+      "notes": "Финальный бесконечный уютный loop, без повторяющихся реплик. Кнопка «Посидеть с мопсами» сохраняет это состояние."
+    }
+  ],
+  "notes": [
+    "Ресурсы — 2D PNG, а не готовый скелет или набор viseme. Основной фильм работает на idle/talk/blink для двух персонажей, общей картинке объятия, cover и фоне.",
+    "Для sprite_cycle заменять {target} на bublik либо ugolyok. Проверить существование и decode каждого PNG. Если pending talk/blink файла ещё нет, использовать idle с лёгким телодвижением и явно сообщить о неполноте набора, не подставлять фиктивный asset.",
+    "Стабильная геометрия: привести разные PNG одного мопса к одинаковым визуальным центру, размеру и линии пола через CSS object-position/transform отдельных кадров. Прозрачные поля не должны вызывать скачок при переключении.",
+    "Композиция transform: outer wrapper отвечает за layout, следующий за action clip, inner wrapper за idle breath, внутри смена PNG. Не позволять нескольким GSAP timeline перезаписывать transform одного элемента.",
+    "При отсутствии отдельной головы повороты/кивки выполнять всем корпусом с малыми амплитудами. Нельзя рисовать новый рот поверх незнакомой геометрии морды и обещать точный lip sync.",
+    "Рот меняет два состояния только у текущего speaker. Амплитудное управление описывает наличие речи, не произнесённую фонему. Не называть это фонемной синхронизацией.",
+    "blink временно приоритетнее talk на 120–170 ms, затем восстанавливается актуальное состояние речи. Слушающий мопс остаётся с закрытым ртом.",
+    "comedic_freeze временно приостанавливает дыхание/моргание выбранного персонажа на авторскую паузу; не двигает курсор аудио и не добавляет незапланированную задержку между репликами.",
+    "Маленькие предметы — cookie, ярлычки, свет, дождь и бахрома — можно рисовать CSS/SVG. Новые PNG для них не обязательны.",
+    "hold-прогресс до завершения — отдельное управление жестом: обе фигуры и свет плавно сближаются. hug_merge запускается после завершения интерактива. При reduced motion тот же результат достигается кроссфейдом.",
+    "Когда документ hidden или пользователь нажал паузу, остановить аудио, action clips и фоновые loops вместе. Продолжение после пользовательского действия с прежней позиции.",
+    "Для режимов reduced_motion opacity_only использовать отдельный opacity tween без перемещения; координаты из обычного клипа не применять. Все ответы и смысл сохраняются.",
+    "По сценам 7–8 снижать амплитуду фонового движения и отказываться от прыжков/тряски. Нежный финал не должен превращаться в экран, который постоянно требует внимания.",
+    "Дополнительные позы лап, хвостов, головы и отдельные детали можно создать позже через image generation. Они являются улучшением и не блокируют готовый фильм на имеющихся PNG."
+  ]
+}
